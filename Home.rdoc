@@ -1,0 +1,48 @@
+Welcome to the CaculatorDemo_Android wiki!
+
+caculatorlib用法
+1. 依赖caculatorlib的module；
+
+2. 将CaculatorView引入到布局当中；
+
+    <com.itheima.caculatorlib.CaculatorView
+        android:id="@+id/cv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"/>
+
+
+3. 目前提供3个可选自定义属性：
+        app:mode="science" //计算器模式，可选normal（普通计算器）或者science（科学计算器）
+        app:buttonMargin="3dp" //计算器按钮之间的间距
+        app:textSize="24sp" //计算器字体大小
+
+4. api：
+
+int	getButtonIndex(int row, int col)
+返回第row行第col列的按钮对象的下标,得到的结果可以作为其他方法的参数
+
+DrawerHelper.ButtonInfo	getButtonInfo(int buttonIndex)
+获得某个按钮对象的属性
+
+void	input(int index)
+输入一个数字或者操作符
+
+void	notifyDrawerLayoutChanged()
+通知计算器界面发生了变化，当改变了显示相关参数的时候需要调用
+
+void	setButtonMargin(float buttonMargin)
+设置按钮间距
+
+void	setListener(InputHelper.Listener l)
+设置计算器监听,当计算器按下等于或者表达式发生变化时会回调
+
+void	setMode(int mode)
+设置计算器模式
+
+void	setPressDarkRate(float pressDarkRate)
+设置按下后按钮变暗的程度，取值范围0到1
+
+void	setTextSize(float textSize)
+设置按钮字体大小
+
